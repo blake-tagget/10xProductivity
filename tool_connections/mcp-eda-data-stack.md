@@ -10,6 +10,8 @@ ED&A publishes a three-server MCP profile for Cursor: **Atlan**, **Snowflake**, 
 
 **Decision principle:** use the right surface for the job. For agent-driven Snowflake work, prefer MCP over CLI scripts — repeated CLI connections from agent loops can trigger account lockouts; MCP carries that risk with less effort.
 
+> **No Snowflake MCP configured?** Everything below that says "prefer MCP" is conditional on having one. Without it, use the official `snow` CLI (`tool_connections/snowflake/snow-cli.md`) and keep the lockout rule: batch statements into one `snow sql -f file.sql` call instead of looping single queries.
+
 ---
 
 ## Summary

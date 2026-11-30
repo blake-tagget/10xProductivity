@@ -23,7 +23,8 @@ Token-safe only — credential loaded inside script, never echoed; only when the
 
 - **Miro** — `tool_connections/miro/cli.py` / `personal/miro/cli.py`
 - **Sana** — `personal/sana/cli.py`
-- **Snowflake** — `personal/snowflake/cli.py` only when MCP lacks the API or for manual one-offs; prefer Snowflake MCP for agent SQL — see `tool_connections/mcp-eda-data-stack.md`
+- **Snowflake** — with no Snowflake MCP configured, use the official `snow` CLI (`tool_connections/snowflake/snow-cli.md`) for `.sql` files, DDL, stages and batched SQL, and `personal/snowflake/cli.py` for quick JSON introspection. Both open a new connection per call: batch statements, never loop. If a Snowflake MCP *is* configured, prefer it for agent SQL — see `tool_connections/mcp-eda-data-stack.md`
+- **dbt** — local dbt Core CLI alongside any global dbt (Fusion): `tool_connections/dbt/setup.md`. Offline commands (`parse`, `ls`, `deps`) are fine; `run`/`build`/`test`/`compile`/`debug` connect to the warehouse, so only when the user asks in that message.
 
 **Deprecated for agents (SSO / scripts only):** Slack, Google Drive, Zoom, Gmail CLIs under `personal/` — Conduit replaced them.
 
@@ -33,7 +34,7 @@ Connections available via MCP (prefer over Python scripts for browser tasks):
 Other MCPs (see `tool_connections/mcp-eda-data-stack.md` for Snowflake/dbt reconciliation):
 - **Atlan** — remote SSO MCP for catalog, lineage, metadata; setup in `tool_connections/atlan/setup.md`
 - **Sigma MCP** — remote OAuth MCP for BI queries; setup in `tool_connections/sigma/setup.md`
-- **Snowflake MCP** — prefer for agent SQL — see `tool_connections/mcp-eda-data-stack.md`
+- **Snowflake MCP** — optional; only if you have one configured (not assumed). Otherwise use the Snowflake CLIs above — see `tool_connections/mcp-eda-data-stack.md`
 - **dbt Cloud MCP** — deferred until access is provisioned
 - **Jira BT (`jira-bt`)** — supplement only when Conduit `app:jira` / JSM lacks the action. Setup: `tool_connections/jira-bt/setup.md`. Confluence on the same site still goes through `confluence-mcp-bt`.
 
